@@ -1,0 +1,11 @@
+﻿ProductoID,Producto,Categoria,PrecioBase,CostoUnitario
+1,Monitor 24,Monitores,680,496.4
+2,Monitor 27,Monitores,1050,798.0
+3,Teclado mecánico,Periféricos,210,121.8
+4,Mouse inalámbrico,Periféricos,95,48.45
+5,Audífonos USB,Audio,160,89.6
+6,Parlante portátil,Audio,240,151.2
+7,SSD 1 TB,Almacenamiento,320,227.2
+8,SSD 512 GB,Almacenamiento,185,120.25
+9,Hub USB-C,Accesorios,125,73.75
+10,Soporte laptop,Accesorios,110,60.5

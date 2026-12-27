@@ -1,0 +1,54 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "margen",
+  "position": {
+    "x": 20.58325935107791,
+    "y": 419.89849076198936,
+    "z": 2000,
+    "height": 130.36064255682675,
+    "width": 639.453257173487,
+    "tabOrder": 2000
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Ventas"
+                    }
+                  },
+                  "Property": "Margen bruto"
+                }
+              },
+              "queryRef": "Ventas.Margen bruto"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "879c33a18b7b0252dc01",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Ventas"
+              }
+            },
+            "Property": "Margen bruto"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
+  }
+}

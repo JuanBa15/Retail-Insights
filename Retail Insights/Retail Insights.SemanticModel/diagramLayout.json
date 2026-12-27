@@ -1,0 +1,74 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 0,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 50,
+            "y": 370.81460401394986
+          },
+          "nodeIndex": "Calendario",
+          "nodeLineageTag": "eb88aa7f-f997-460c-8ceb-1e466e95fc44",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 378.73139099319565,
+            "y": -50
+          },
+          "nodeIndex": "Productos",
+          "nodeLineageTag": "87812f76-730d-4622-afcd-053bba368773",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 618.35736267764594,
+            "y": 516.76223847132917
+          },
+          "nodeIndex": "Tiendas",
+          "nodeLineageTag": "64071a05-32f8-4c5f-a923-bf22ecfef55f",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 334.20279131650074,
+            "y": 200.2114715427814
+          },
+          "nodeIndex": "Ventas",
+          "nodeLineageTag": "c6af7b9e-04ca-4064-bddd-2b140efbeec9",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "Todas las tablas",
+      "zoomValue": 100,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "Todas las tablas",
+  "defaultDiagram": "Todas las tablas"
+}

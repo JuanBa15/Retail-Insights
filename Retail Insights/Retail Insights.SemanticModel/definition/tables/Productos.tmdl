@@ -1,0 +1,38 @@
+table Productos
+	lineageTag: 87812f76-730d-4622-afcd-053bba368773
+
+	column ProductoID
+		dataType: int64
+		lineageTag: 9708708c-ac47-42fd-b0d2-2752cd3fcb79
+		sourceColumn: ProductoID
+
+	column Producto
+		dataType: string
+		lineageTag: 15c5867f-65a1-4e2f-850c-17de330d9db1
+		sourceColumn: Producto
+
+	column Categoria
+		dataType: string
+		lineageTag: 117f0979-6530-46e0-8bdf-8a68529eac5a
+		sourceColumn: Categoria
+
+	column PrecioBase
+		dataType: double
+		lineageTag: 77785410-af8c-41cd-8e74-bae450446291
+		sourceColumn: PrecioBase
+
+	column CostoUnitario
+		dataType: double
+		lineageTag: 6619f691-46b2-4d48-8b26-90a4d7a9c632
+		sourceColumn: CostoUnitario
+
+	partition Productos = m
+		mode: import
+		source =
+				let
+					Source = Csv.Document(File.Contents("D:\ESTUDIOS\POWER BI\Retail_Insights\data\Productos.csv"),[Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+					Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+					Types = Table.TransformColumnTypes(Headers, {{"ProductoID", Int64.Type}, {"Producto", type text}, {"Categoria", type text}, {"PrecioBase", type number}, {"CostoUnitario", type number}}, "en-US")
+				in
+					Types
+

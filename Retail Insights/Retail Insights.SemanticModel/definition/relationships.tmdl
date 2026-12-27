@@ -1,0 +1,17 @@
+relationship Ventas_Productos
+	fromColumn: Ventas.ProductoID
+	toColumn: Productos.ProductoID
+
+relationship Ventas_Tiendas
+	fromColumn: Ventas.TiendaID
+	toColumn: Tiendas.TiendaID
+
+relationship Ventas_Calendario
+	fromColumn: Ventas.Fecha
+	toColumn: Calendario.Fecha
+
+relationship 13614e22-0af2-4783-9fbe-97b3b45dcd09
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Calendario.Fecha
+	toColumn: LocalDateTable_fd2f748c-54a7-4e1e-ad70-739e0d0b4aab.Date
+

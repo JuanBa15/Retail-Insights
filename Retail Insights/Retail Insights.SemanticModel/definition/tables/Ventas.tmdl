@@ -1,0 +1,105 @@
+table Ventas
+	lineageTag: c6af7b9e-04ca-4064-bddd-2b140efbeec9
+
+	measure 'Ventas netas' = SUMX(FILTER(Ventas, Ventas[Devuelto] = 0), Ventas[Cantidad] * Ventas[PrecioUnitario] * (1 - Ventas[Descuento]))
+		formatString: "S/ "#,##0.00
+		lineageTag: ae9f7260-1503-4035-9168-eed9a0406fd3
+
+	measure 'Costo ventas' = CALCULATE(SUM(Ventas[CostoTotal]), Ventas[Devuelto] = 0)
+		formatString: "S/ "#,##0.00
+		lineageTag: 00822b41-ef08-47d2-ab0f-5adba4d3bb9f
+
+	measure 'Utilidad bruta' = [Ventas netas] - [Costo ventas]
+		formatString: "S/ "#,##0.00
+		lineageTag: f346ed00-c009-40b8-92c8-7dae18eb0269
+
+	measure 'Margen bruto' = DIVIDE([Utilidad bruta], [Ventas netas])
+		formatString: 0.0%
+		lineageTag: 2c928a4f-08b8-4622-902f-81e7bc1a6a9c
+
+	measure Tickets = COUNTROWS(FILTER(Ventas, Ventas[Devuelto] = 0))
+		formatString: #,##0
+		lineageTag: cc0f2ec5-0128-4cf7-8480-22261f1961aa
+
+	measure 'Ticket promedio' = DIVIDE([Ventas netas], [Tickets])
+		formatString: "S/ "#,##0.00
+		lineageTag: e51724f3-daef-4bba-b4dc-1c8db8d2adf9
+
+	measure 'Tasa devolucion' = DIVIDE(SUM(Ventas[Devuelto]), COUNTROWS(Ventas))
+		formatString: 0.0%
+		lineageTag: 7e0c3606-f3e4-4eee-8d59-a2b6a39914d8
+
+	measure 'Ventas mes anterior' = CALCULATE([Ventas netas], DATEADD(Calendario[Fecha], -1, MONTH))
+		formatString: "S/ "#,##0.00
+		lineageTag: 8efc3632-df51-415c-bbd4-c40591135354
+
+	measure 'Variacion mensual' = DIVIDE([Ventas netas] - [Ventas mes anterior], [Ventas mes anterior])
+		formatString: 0.0%
+		lineageTag: 9d9e9edb-dfc5-4384-8ccc-c6fe771c0aac
+
+	column VentaID
+		dataType: int64
+		lineageTag: 7f21d0a3-a5e7-46ed-b54c-7dd785f8632b
+		sourceColumn: VentaID
+
+	column Fecha
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: a23a209a-9059-4191-9eb7-adcbff0c0f89
+		summarizeBy: none
+		sourceColumn: Fecha
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation SummarizationSetBy = Automatic
+
+	column ProductoID
+		dataType: int64
+		lineageTag: 1a74805e-9967-4963-ab21-5fd3507c00fd
+		sourceColumn: ProductoID
+
+	column TiendaID
+		dataType: int64
+		lineageTag: 59387e0b-b60b-486c-9e12-f4142947ffa5
+		sourceColumn: TiendaID
+
+	column Canal
+		dataType: string
+		lineageTag: 63dfae66-dd44-453f-bf8b-75a14a6c9df2
+		sourceColumn: Canal
+
+	column Cantidad
+		dataType: int64
+		lineageTag: 983802ec-1146-4183-95a6-4370934615f0
+		sourceColumn: Cantidad
+
+	column PrecioUnitario
+		dataType: double
+		lineageTag: e17abede-1109-4e1d-812d-2fa562019489
+		sourceColumn: PrecioUnitario
+
+	column Descuento
+		dataType: double
+		lineageTag: 3e5903ce-da2e-481d-8849-e78df2abe1ee
+		sourceColumn: Descuento
+
+	column CostoTotal
+		dataType: double
+		lineageTag: f7f3f645-f8a5-4d55-a183-00763a11bad3
+		sourceColumn: CostoTotal
+
+	column Devuelto
+		dataType: int64
+		lineageTag: b8197879-8bfb-4e65-8f07-7b2bce8531e2
+		sourceColumn: Devuelto
+
+	partition Ventas = m
+		mode: import
+		source =
+				let
+					Source = Csv.Document(File.Contents("D:\ESTUDIOS\POWER BI\Retail_Insights\data\Ventas.csv"),[Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+					Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+					Types = Table.TransformColumnTypes(Headers, {{"VentaID", Int64.Type}, {"Fecha", type date}, {"ProductoID", Int64.Type}, {"TiendaID", Int64.Type}, {"Canal", type text}, {"Cantidad", Int64.Type}, {"PrecioUnitario", type number}, {"Descuento", type number}, {"CostoTotal", type number}, {"Devuelto", Int64.Type}}, "en-US")
+				in
+					Types
+

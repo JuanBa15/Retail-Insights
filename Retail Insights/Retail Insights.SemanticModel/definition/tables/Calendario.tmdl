@@ -1,0 +1,54 @@
+table Calendario
+	lineageTag: eb88aa7f-f997-460c-8ceb-1e466e95fc44
+
+	column Fecha
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: bdb159da-3cdf-4d19-8156-53832cb3a28a
+		summarizeBy: none
+		sourceColumn: Fecha
+
+		variation Variation
+			isDefault
+			relationship: 13614e22-0af2-4783-9fbe-97b3b45dcd09
+			defaultHierarchy: LocalDateTable_fd2f748c-54a7-4e1e-ad70-739e0d0b4aab.'Jerarquía de fechas'
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation SummarizationSetBy = Automatic
+
+	column Anio
+		dataType: int64
+		lineageTag: 9bd4e8ce-360e-4dc6-b6c8-a684935909a8
+		summarizeBy: sum
+		sourceColumn: Anio
+
+		annotation SummarizationSetBy = Automatic
+
+	column MesNumero
+		dataType: int64
+		lineageTag: 9eadafbc-67d3-4681-ac42-04f3e8bca24d
+		summarizeBy: sum
+		sourceColumn: MesNumero
+
+		annotation SummarizationSetBy = Automatic
+
+	column Mes
+		dataType: string
+		lineageTag: 68a31e97-fbf8-4bfa-8a40-67b4a79e4e39
+		summarizeBy: none
+		sourceColumn: Mes
+		sortByColumn: MesNumero
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Calendario = m
+		mode: import
+		source =
+				let
+					Source = Csv.Document(File.Contents("D:\ESTUDIOS\POWER BI\Retail_Insights\data\Calendario.csv"),[Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+					Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+					Types = Table.TransformColumnTypes(Headers, {{"Fecha", type date}, {"Anio", Int64.Type}, {"MesNumero", Int64.Type}, {"Mes", type text}}, "en-US")
+				in
+					Types
+

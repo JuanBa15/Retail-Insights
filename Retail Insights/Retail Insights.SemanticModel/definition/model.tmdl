@@ -1,0 +1,21 @@
+model Model
+	culture: es-PE
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: es-PE
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation PBI_QueryOrder = ["Productos","Tiendas","Calendario","Ventas"]
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table Productos
+ref table Tiendas
+ref table Calendario
+ref table Ventas
+ref table DateTableTemplate_4c51d71e-5fde-4e3a-a888-372597730c66
+ref table LocalDateTable_fd2f748c-54a7-4e1e-ad70-739e0d0b4aab
+
